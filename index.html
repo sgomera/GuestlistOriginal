@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guestlist — Riverside Product Summit</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <header class="event-header">
+    <div class="container">
+      <p class="eyebrow">Company event · RSVP list</p>
+      <h1>Riverside Product Summit</h1>
+      <p class="event-meta">
+        <span>Thursday, September 17, 2026</span>
+        <span class="going-count" id="going-count"></span>
+      </p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="add-guest-card" aria-labelledby="add-guest-heading">
+      <h2 id="add-guest-heading">Add guest</h2>
+      <form id="add-guest-form" class="add-guest-form">
+        <div class="field">
+          <label for="guest-name">Name</label>
+          <input type="text" id="guest-name" name="name" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="guest-email">Email</label>
+          <input type="email" id="guest-email" name="email" autocomplete="off">
+        </div>
+        <button type="submit" class="primary-button">Add guest</button>
+      </form>
+    </section>
+
+    <h2>Guests</h2>
+    <ul class="guest-list" id="guest-list"></ul>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="app-meta">Guestlist — a sample project for practice.</p>
+      <button type="button" class="link-button" id="reset-data">Reset sample data</button>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/guests.js"></script>
+</body>
+</html>
