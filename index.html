@@ -36,7 +36,60 @@
     </section>
 
     <h2>Guests</h2>
+    <div class="guest-controls" id="guest-controls">
+      <div class="active-filters" id="active-filters" role="group" aria-label="Active status filters" hidden></div>
+      <div class="filter-control">
+        <button
+          type="button"
+          class="filter-toggle"
+          id="filter-toggle"
+          aria-expanded="false"
+          aria-controls="filter-panel"
+        >
+          <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+            <path d="M3 4h14l-5.5 6.2v4.3l-3 1.5v-5.8L3 4Z"></path>
+          </svg>
+          <span>Filter</span>
+        </button>
+        <div class="filter-panel" id="filter-panel" hidden>
+          <fieldset class="filter-options">
+            <legend class="visually-hidden">Filter guests by RSVP status</legend>
+            <label class="filter-option filter-select-all">
+              <input type="checkbox" id="filter-select-all">
+              <span>Select all</span>
+            </label>
+            <label class="filter-option">
+              <input type="checkbox" class="status-filter-checkbox" value="going" id="filter-going">
+              <span>Going</span>
+            </label>
+            <label class="filter-option">
+              <input type="checkbox" class="status-filter-checkbox" value="maybe" id="filter-maybe">
+              <span>Maybe</span>
+            </label>
+            <label class="filter-option">
+              <input type="checkbox" class="status-filter-checkbox" value="declined" id="filter-declined">
+              <span>Declined</span>
+            </label>
+            <label class="filter-option">
+              <input type="checkbox" class="status-filter-checkbox" value="no reply" id="filter-no-reply">
+              <span>No reply</span>
+            </label>
+          </fieldset>
+          <p class="filter-preview" id="filter-preview" role="status" hidden></p>
+          <div class="filter-actions">
+            <button type="button" class="filter-reset-button" id="reset-filter">Reset filter</button>
+            <button type="button" class="primary-button" id="apply-filter">Filter</button>
+          </div>
+        </div>
+      </div>
+    </div>
     <ul class="guest-list" id="guest-list"></ul>
+    <section class="filter-empty-state" id="filter-empty-state" aria-labelledby="filter-empty-title" hidden>
+      <h3 id="filter-empty-title">No guests match these filters.</h3>
+      <p id="filter-empty-description"></p>
+      <button type="button" class="link-button" id="clear-all-filters">Remove all filters</button>
+    </section>
+    <p class="guest-count" id="guest-count" aria-live="polite"></p>
   </main>
 
   <footer class="site-footer">

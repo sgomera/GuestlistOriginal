@@ -161,6 +161,213 @@ h2 {
   border-top: none;
 }
 
+.guest-controls {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.active-filters {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.filter-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 4px 3px 10px;
+  border: 1px solid #DDD6FE;
+  border-radius: 999px;
+  background: #F5F3FF;
+  color: #5B21B6;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.filter-pill-remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.filter-pill-remove:hover {
+  background: #EDE9FE;
+}
+
+.filter-pill-remove svg {
+  width: 14px;
+  height: 14px;
+}
+
+.filter-control {
+  position: relative;
+  flex: 0 0 auto;
+  margin-left: auto;
+}
+
+.filter-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 8px 14px;
+  border: 1px solid #D6D3D1;
+  border-radius: 8px;
+  background: #FFFFFF;
+  color: #1C1917;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.filter-toggle:hover {
+  border-color: #7C3AED;
+  background: #F5F3FF;
+}
+
+.filter-toggle svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.5;
+}
+
+.filter-panel {
+  position: absolute;
+  z-index: 2;
+  top: calc(100% + 8px);
+  right: 0;
+  width: min(320px, calc(100vw - 40px));
+  padding: 16px;
+  border: 1px solid #E7E5E4;
+  border-radius: 10px;
+  background: #FFFFFF;
+  box-shadow: 0 8px 24px rgba(28, 25, 23, 0.12);
+}
+
+.filter-panel[hidden],
+.filter-preview[hidden],
+.guest-list[hidden],
+.filter-empty-state[hidden],
+.active-filters[hidden] {
+  display: none;
+}
+
+.filter-options {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.filter-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 38px;
+  cursor: pointer;
+}
+
+.filter-option input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: #7C3AED;
+}
+
+.filter-select-all {
+  margin-bottom: 4px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid #E7E5E4;
+  font-weight: 600;
+}
+
+.filter-preview {
+  margin: 8px 0 12px;
+  color: #78716C;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.filter-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #E7E5E4;
+}
+
+.filter-reset-button {
+  padding: 8px 0;
+  border: 0;
+  background: transparent;
+  color: #6D28D9;
+  font: inherit;
+  font-size: 13px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.filter-empty-state {
+  padding: 24px 20px;
+  border: 1px solid #E7E5E4;
+  border-radius: 10px;
+  background: #FFFFFF;
+  text-align: center;
+}
+
+.filter-empty-state h3 {
+  margin: 0 0 8px;
+  font-size: 17px;
+  line-height: 1.3;
+}
+
+.filter-empty-state p {
+  margin: 0 0 16px;
+  color: #78716C;
+  font-weight: 400;
+}
+
+.guest-count {
+  margin: 12px 0 0;
+  color: #78716C;
+  font-size: 13px;
+}
+
 .guest-row p {
   margin: 0;
   overflow: hidden;
@@ -260,6 +467,26 @@ h2 {
 /* ---------- Small screens ---------- */
 
 @media (max-width: 640px) {
+  .guest-controls {
+    align-items: flex-start;
+  }
+
+  .active-filters {
+    gap: 6px;
+  }
+
+  .filter-toggle {
+    padding: 8px 10px;
+  }
+
+  .filter-panel {
+    width: min(320px, calc(100vw - 40px));
+  }
+
+  .filter-actions {
+    gap: 8px;
+  }
+
   .guest-row {
     grid-template-columns: 44px minmax(0, 1fr) auto;
     grid-template-areas:
