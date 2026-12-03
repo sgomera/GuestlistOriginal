@@ -2,11 +2,13 @@
 
 The RSVP list for the Riverside Product Summit, from the event coordinator's point of view. This is the capstone practice project for the course *Using Coding Tools to Design with AI*.
 
-## How to run it
+## Open the project
 
-Serve it with **Live Server** or any static server, over http — don't open the file directly.
+The usual way to use the app is its published [GitHub Pages site](https://sgomera.github.io/GuestlistOriginal/). Changes pushed to `main` are published there; it can take a few minutes for an update to appear.
 
-In VS Code: open this folder, then click **Go Live** in the status bar.
+To run a local copy, open this folder in VS Code and click **Go Live** in the status bar, or use another static HTTP server. Do not open `index.html` directly: browser storage can behave inconsistently with `file://` URLs.
+
+Guest data is stored in the browser's local storage for the current site origin. It persists across refreshes in that browser, but does not sync between GitHub Pages and Live Server, between devices, or between different visitors.
 
 ## Before you build anything
 
